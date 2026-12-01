@@ -42,4 +42,4 @@ However, the goal of purrr is not to try and simulate a purer functional program
   additional arguments will never change the type of the output.
 
 [scala]:https://www.scala-lang.org/api/current/index.html
-[haskell]:http://hackage.haskell.org/package/base-4.7.0.1/docs/Prelude.html#g:11
+[haskell]:https://hackage.haskell.org/package/base-4.7.0.1/docs/Prelude.html#g:11
