@@ -2,6 +2,8 @@
 
 ## purrr (development version)
 
+### Lifecycle changes
+
 - All functions and arguments deprecated in purrr 1.0.0 (released
   December 2022) are now defunct, so calling them throws an error. They
   will be removed in a future release. This includes `cross*()`,
@@ -23,64 +25,6 @@
   [`when()`](https://purrr.tidyverse.org/dev/reference/when.md), and
   using [`vars()`](https://dplyr.tidyverse.org/reference/vars.html) in
   `.at`.
-- `accumulate(.dir = "backward")` now names its output to match the
-  input order, so each name corresponds to the element being accumulated
-  ([\#1245](https://github.com/tidyverse/purrr/issues/1245)).
-- [`accumulate()`](https://purrr.tidyverse.org/dev/reference/accumulate.md)
-  no longer errors when the input has names and the accumulation
-  terminates early with
-  [`done()`](https://rlang.r-lib.org/reference/done.html)
-  ([\#1243](https://github.com/tidyverse/purrr/issues/1243)).
-- Internal parameters are now passed by name to avoid being overwritten
-  when the user passes an argument of the same name to `...`
-  ([\#1248](https://github.com/tidyverse/purrr/issues/1248)).
-- [`compact()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`discard()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`keep()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`map_if()`](https://purrr.tidyverse.org/dev/reference/map_if.md), and
-  [`modify_if()`](https://purrr.tidyverse.org/dev/reference/modify.md)
-  now support parallel predicates wrapped with
-  [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
-  ([\#1252](https://github.com/tidyverse/purrr/issues/1252)).
-- [`compose()`](https://purrr.tidyverse.org/dev/reference/compose.md)
-  now evaluates lazily, allowing composing with functions like
-  [`capture.output()`](https://rdrr.io/r/utils/capture.output.html)
-  ([\#651](https://github.com/tidyverse/purrr/issues/651)).
-- [`imap_vec()`](https://purrr.tidyverse.org/dev/reference/imap.md)
-  gains an explicit `.ptype` parameter to match
-  [`map2_vec()`](https://purrr.tidyverse.org/dev/reference/map2.md)
-  ([\#1244](https://github.com/tidyverse/purrr/issues/1244)).
-- [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
-  is no longer experimental.
-- [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
-  and parallel maps no longer require any additional packages, as mirai
-  (\>= 2.5.1) and carrier (\>= 0.4.0) are now imported by purrr.
-- [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
-  now accepts existing functions, so `.f` no longer needs to be defined
-  inside the call, e.g. `in_parallel(sum)` or
-  `in_parallel(fun, helper = helper)`.
-- [`keep()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`discard()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`compact()`](https://purrr.tidyverse.org/dev/reference/keep.md),
-  [`modify()`](https://purrr.tidyverse.org/dev/reference/modify.md),
-  [`modify2()`](https://purrr.tidyverse.org/dev/reference/modify.md),
-  [`imodify()`](https://purrr.tidyverse.org/dev/reference/modify.md),
-  [`modify_at()`](https://purrr.tidyverse.org/dev/reference/modify.md),
-  [`map_if()`](https://purrr.tidyverse.org/dev/reference/map_if.md),
-  [`modify_if()`](https://purrr.tidyverse.org/dev/reference/modify.md),
-  [`lmap()`](https://purrr.tidyverse.org/dev/reference/lmap.md),
-  [`lmap_if()`](https://purrr.tidyverse.org/dev/reference/lmap.md), and
-  [`lmap_at()`](https://purrr.tidyverse.org/dev/reference/lmap.md) gain
-  an explicit `.progress` parameter
-  ([\#1249](https://github.com/tidyverse/purrr/issues/1249)).
-- Parallel maps created with
-  [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
-  can now use a shared progress bar (requires dev mirai).
-- [`map()`](https://purrr.tidyverse.org/dev/reference/map.md) and
-  friends now support a named list for `.progress` when running in
-  parallel, and errors raised while collecting parallel results (rather
-  than in a task itself) now keep their original message
-  ([\#1253](https://github.com/tidyverse/purrr/issues/1253)).
 - [`list_along()`](https://purrr.tidyverse.org/dev/reference/along.md),
   [`invoke_map_df()`](https://purrr.tidyverse.org/dev/reference/invoke.md),
   and
@@ -100,6 +44,74 @@
   that uses [`substitute()`](https://rdrr.io/r/base/substitute.html),
   [`match.call()`](https://rdrr.io/r/base/match.call.html), or
   [`sys.call()`](https://rdrr.io/r/base/sys.parent.html).
+
+### Parallel maps
+
+- [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
+  and parallel maps are no longer experimental. They no longer require
+  any additional packages, as mirai and carrier are now imported by
+  purrr.
+  [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
+  now accepts existing functions, so `.f` no longer needs to be defined
+  inside the call.
+- [`compact()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`discard()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`keep()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`map_if()`](https://purrr.tidyverse.org/dev/reference/map_if.md), and
+  [`modify_if()`](https://purrr.tidyverse.org/dev/reference/modify.md)
+  now support parallel predicates wrapped with
+  [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
+  ([\#1252](https://github.com/tidyverse/purrr/issues/1252)).
+- Parallel maps created with
+  [`in_parallel()`](https://purrr.tidyverse.org/dev/reference/in_parallel.md)
+  can now use a shared progress bar.
+
+### Minor improvements and bug fixes
+
+- Internal parameters are now passed by name so they can’t be
+  overwritten when the user passes an argument of the same name to `...`
+  ([\#1248](https://github.com/tidyverse/purrr/issues/1248)).
+- `accumulate(.dir = "backward")` now names its output to match the
+  input order, so each name corresponds to the element being accumulated
+  ([\#1245](https://github.com/tidyverse/purrr/issues/1245)).
+- [`accumulate()`](https://purrr.tidyverse.org/dev/reference/accumulate.md)
+  no longer errors when the input has names and the accumulation
+  terminates early with
+  [`done()`](https://rlang.r-lib.org/reference/done.html)
+  ([\#1243](https://github.com/tidyverse/purrr/issues/1243)).
+- [`compose()`](https://purrr.tidyverse.org/dev/reference/compose.md)
+  now evaluates lazily, allowing composition with functions like
+  [`capture.output()`](https://rdrr.io/r/utils/capture.output.html)
+  ([\#651](https://github.com/tidyverse/purrr/issues/651)).
+- [`detect()`](https://purrr.tidyverse.org/dev/reference/detect.md),
+  [`detect_index()`](https://purrr.tidyverse.org/dev/reference/detect.md),
+  [`head_while()`](https://purrr.tidyverse.org/dev/reference/head_while.md),
+  and
+  [`tail_while()`](https://purrr.tidyverse.org/dev/reference/head_while.md)
+  have been rewritten in C, significantly improving performance.
+- [`imap_vec()`](https://purrr.tidyverse.org/dev/reference/imap.md)
+  gains an explicit `.ptype` parameter to match
+  [`map2_vec()`](https://purrr.tidyverse.org/dev/reference/map2.md)
+  ([\#1244](https://github.com/tidyverse/purrr/issues/1244)).
+- [`keep()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`discard()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`compact()`](https://purrr.tidyverse.org/dev/reference/keep.md),
+  [`modify()`](https://purrr.tidyverse.org/dev/reference/modify.md),
+  [`modify2()`](https://purrr.tidyverse.org/dev/reference/modify.md),
+  [`imodify()`](https://purrr.tidyverse.org/dev/reference/modify.md),
+  [`modify_at()`](https://purrr.tidyverse.org/dev/reference/modify.md),
+  [`map_if()`](https://purrr.tidyverse.org/dev/reference/map_if.md),
+  [`modify_if()`](https://purrr.tidyverse.org/dev/reference/modify.md),
+  [`lmap()`](https://purrr.tidyverse.org/dev/reference/lmap.md),
+  [`lmap_if()`](https://purrr.tidyverse.org/dev/reference/lmap.md), and
+  [`lmap_at()`](https://purrr.tidyverse.org/dev/reference/lmap.md) gain
+  an explicit `.progress` parameter
+  ([\#1249](https://github.com/tidyverse/purrr/issues/1249)).
+- [`map()`](https://purrr.tidyverse.org/dev/reference/map.md) and
+  friends now support a named list for `.progress` when running in
+  parallel, and errors raised while collecting parallel results (rather
+  than in a task itself) now keep their original message
+  ([\#1253](https://github.com/tidyverse/purrr/issues/1253)).
 - [`pmap()`](https://purrr.tidyverse.org/dev/reference/pmap.md) now
   passes `user_env` to the vctrs compatibility helpers, fixing a
   spurious “argument `user_env` is missing” error when given a pairlist.
