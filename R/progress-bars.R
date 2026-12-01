@@ -91,7 +91,8 @@ as_progress <- function(
   show_after <- opts$show_after
   opts$show_after <- NULL
 
-  id <- inject(cli::cli_progress_bar(total = total, .envir = bar_env, !!!opts))
+  opts$total <- opts$total %||% total
+  id <- inject(cli::cli_progress_bar(!!!opts, .envir = bar_env))
 
   # TODO: Hack! Retrieve cli's internal bar object so that the C loop can
   # tick this bar. Remove once cli provides a way to pass an R-created bar
