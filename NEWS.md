@@ -1,20 +1,27 @@
 # purrr (development version)
 
+## Lifecycle changes
+
 * All functions and arguments deprecated in purrr 1.0.0 (released December 2022) are now defunct, so calling them throws an error. They will be removed in a future release. This includes `cross*()`, `flatten_raw()`, `invoke()`, `invoke_map()` (and its typed variants except `invoke_map_df()` and `invoke_map_dfc()`), `lift_*()`, `*map*_raw()`, `prepend()`, `rbernoulli()`, `rdunif()`, `rerun()`, `splice()`, `update_list()`, `vec_depth()`, `when()`, and using `vars()` in `.at`.
-* `accumulate(.dir = "backward")` now names its output to match the input order, so each name corresponds to the element being accumulated (#1245).
-* `accumulate()` no longer errors when the input has names and the accumulation terminates early with `done()` (#1243).
-* Internal parameters are now passed by name to avoid being overwritten when the user passes an argument of the same name to `...` (#1248).
-* `compact()`, `discard()`, `keep()`, `map_if()`, and `modify_if()` now support parallel predicates wrapped with `in_parallel()` (#1252).
-* `compose()` now evaluates lazily, allowing composing with functions like `capture.output()` (#651).
-* `imap_vec()` gains an explicit `.ptype` parameter to match `map2_vec()` (#1244).
-* `in_parallel()` is no longer experimental.
-* `in_parallel()` and parallel maps no longer require any additional packages, as mirai (>= 2.5.1) and carrier (>= 0.4.0) are now imported by purrr.
-* `in_parallel()` now accepts existing functions, so `.f` no longer needs to be defined inside the call, e.g. `in_parallel(sum)` or `in_parallel(fun, helper = helper)`.
-* `keep()`, `discard()`, `compact()`, `modify()`, `modify2()`, `imodify()`, `modify_at()`, `map_if()`, `modify_if()`, `lmap()`, `lmap_if()`, and `lmap_at()` gain an explicit `.progress` parameter (#1249).
-* Parallel maps created with `in_parallel()` can now use a shared progress bar (requires dev mirai).
-* `map()` and friends now support a named list for `.progress` when running in parallel, and errors raised while collecting parallel results (rather than in a task itself) now keep their original message (#1253).
 * `list_along()`, `invoke_map_df()`, and `invoke_map_dfc()` now always warn about their deprecation, as does supplying pairlists, calls, or expressions to `map()` and friends.
 * All `map()` functions now have less overhead, particularly on unclassed vectors, so they run faster when `.f` itself is very fast, as in the common cases of `map(x, names)` or `map_lgl(x, is.null)` (#1263, with an assist from @ErdaradunGaztea). As a side effect, `.f` is now called as `.f(.x_i, ...)` (with `...` omitted when empty) rather than `.f(.x[[i]], ...)`, which affects code that uses `substitute()`, `match.call()`, or `sys.call()`.
+
+## Parallel maps
+
+* `in_parallel()` and parallel maps are no longer experimental. They no longer require any additional packages, as mirai and carrier are now imported by purrr. `in_parallel()` now accepts existing functions, so `.f` no longer needs to be defined inside the call.
+* `compact()`, `discard()`, `keep()`, `map_if()`, and `modify_if()` now support parallel predicates wrapped with `in_parallel()` (#1252).
+* Parallel maps created with `in_parallel()` can now use a shared progress bar.
+
+## Minor improvements and bug fixes
+
+* Internal parameters are now passed by name so they can't be overwritten when the user passes an argument of the same name to `...` (#1248).
+* `accumulate(.dir = "backward")` now names its output to match the input order, so each name corresponds to the element being accumulated (#1245).
+* `accumulate()` no longer errors when the input has names and the accumulation terminates early with `done()` (#1243).
+* `compose()` now evaluates lazily, allowing composition with functions like `capture.output()` (#651).
+* `detect()`, `detect_index()`, `head_while()`, and `tail_while()` have been rewritten in C, significantly improving performance.
+* `imap_vec()` gains an explicit `.ptype` parameter to match `map2_vec()` (#1244).
+* `keep()`, `discard()`, `compact()`, `modify()`, `modify2()`, `imodify()`, `modify_at()`, `map_if()`, `modify_if()`, `lmap()`, `lmap_if()`, and `lmap_at()` gain an explicit `.progress` parameter (#1249).
+* `map()` and friends now support a named list for `.progress` when running in parallel, and errors raised while collecting parallel results (rather than in a task itself) now keep their original message (#1253).
 * `pmap()` now passes `user_env` to the vctrs compatibility helpers, fixing a spurious "argument `user_env` is missing" error when given a pairlist.
 
 # purrr 1.2.2
