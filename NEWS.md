@@ -23,6 +23,7 @@
 * `keep()`, `discard()`, `compact()`, `modify()`, `modify2()`, `imodify()`, `modify_at()`, `map_if()`, `modify_if()`, `lmap()`, `lmap_if()`, and `lmap_at()` gain an explicit `.progress` parameter (#1249).
 * `map()` and friends now support a named list for `.progress` when running in parallel, and errors raised while collecting parallel results (rather than in a task itself) now keep their original message (#1253).
 * `pmap()` now passes `user_env` to the vctrs compatibility helpers, fixing a spurious "argument `user_env` is missing" error when given a pairlist.
+* `reduce()`, `reduce2()`, `accumulate()`, and `accumulate2()` have now a `.progress` argument to create a progress bar (#1168). As a side effect of the C implementation, `.f` is now called as `.f(acc, .x_i, ...)` (with `...` omitted when empty), or `.f(.x_i, acc, ...)` with `.dir = "backward"` and with an additional `.y_i` argument for `reduce2()`/`accumulate2()`, which affects code that uses `substitute()`, `match.call()`, or `sys.call()`.
 
 # purrr 1.2.2
 
