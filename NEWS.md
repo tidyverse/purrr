@@ -23,6 +23,7 @@
 * `keep()`, `discard()`, `compact()`, `modify()`, `modify2()`, `imodify()`, `modify_at()`, `map_if()`, `modify_if()`, `lmap()`, `lmap_if()`, and `lmap_at()` gain an explicit `.progress` parameter (#1249).
 * `map()` and friends now support a named list for `.progress` when running in parallel, and errors raised while collecting parallel results (rather than in a task itself) now keep their original message (#1253).
 * `pmap()` now passes `user_env` to the vctrs compatibility helpers, fixing a spurious "argument `user_env` is missing" error when given a pairlist.
+* `detect()`, `detect_index()`, `head_while()`, and `tail_while()` were rewritten in C, leading to significantly improved performance.
 
 # purrr 1.2.2
 
