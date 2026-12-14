@@ -1,30 +1,20 @@
 ## revdepcheck results
 
-We checked 2443 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
+We checked 2452 reverse dependencies, comparing R CMD check results across CRAN and dev versions of this package.
 
- * We saw 34 new problems
- * We failed to check 15 packages
+ * We saw 26 new problems
+ * We failed to check 17 packages
 
 Issues with CRAN packages are summarised below.
 
 ### New problems
 (This reports the first line of each new failure)
 
-* admiral
-  checking tests ... ERROR
-
 * bambooHR
   checking tests ... ERROR
 
 * bspcov
   checking examples ... ERROR
-
-* cheese
-  checking examples ... ERROR
-  checking re-building of vignette outputs ... ERROR
-
-* CiteSource
-  checking tests ... ERROR
 
 * colorednoise
   checking examples ... ERROR
@@ -33,9 +23,6 @@ Issues with CRAN packages are summarised below.
 
 * crossmap
   checking examples ... ERROR
-  checking tests ... ERROR
-
-* csvwr
   checking tests ... ERROR
 
 * datadogr
@@ -50,10 +37,6 @@ Issues with CRAN packages are summarised below.
   checking tests ... ERROR
   checking re-building of vignette outputs ... ERROR
 
-* finnts
-  checking tests ... ERROR
-  checking re-building of vignette outputs ... ERROR
-
 * flipr
   checking examples ... ERROR
 
@@ -61,9 +44,6 @@ Issues with CRAN packages are summarised below.
   checking examples ... ERROR
   checking tests ... ERROR
   checking re-building of vignette outputs ... ERROR
-
-* GitStats
-  checking tests ... ERROR
 
 * hablar
   checking tests ... ERROR
@@ -76,13 +56,6 @@ Issues with CRAN packages are summarised below.
 
 * longke
   checking examples ... ERROR
-
-* LTFHPlus
-  checking examples ... ERROR
-
-* metR
-  checking tests ... ERROR
-  checking re-building of vignette outputs ... ERROR
 
 * NetCoupler
   checking examples ... ERROR
@@ -147,11 +120,13 @@ Issues with CRAN packages are summarised below.
 * deepSTRAPP       (NA)
 * ern              (NA)
 * expertsurv       (NA)
+* important        (NA)
 * jagstargets      (NA)
 * multinma         (NA)
 * NAPrior          (NA)
+* pep725           (NA)
 * reslr            (NA)
 * SCpubr           (NA)
-* serodynamics     (NA)
 * tidybayes        (NA)
 * TriDimRegression (NA)
+* WISP.data        (NA)

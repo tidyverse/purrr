@@ -1,6 +1,6 @@
 # Revdeps
 
-## Failed to check (15)
+## Failed to check (17)
 
 |package          |version |error |warning |note |
 |:----------------|:-------|:-----|:-------|:----|
@@ -11,40 +11,34 @@
 |deepSTRAPP       |?       |      |        |     |
 |ern              |?       |      |        |     |
 |expertsurv       |?       |      |        |     |
+|important        |0.2.2   |1     |        |     |
 |jagstargets      |?       |      |        |     |
 |multinma         |0.9.1   |1     |        |     |
 |NAPrior          |?       |      |        |     |
+|pep725           |1.1.0   |1     |        |     |
 |reslr            |?       |      |        |     |
 |SCpubr           |?       |      |        |     |
-|serodynamics     |?       |      |        |     |
 |tidybayes        |?       |      |        |     |
 |TriDimRegression |1.0.3   |1     |        |     |
+|WISP.data        |1.0.0   |1     |        |     |
 
-## New problems (34)
+## New problems (26)
 
 |package      |version |error  |warning |note |
 |:------------|:-------|:------|:-------|:----|
-|[admiral](problems.md#admiral)|1.5.0   |__+1__ |        |     |
 |[bambooHR](problems.md#bamboohr)|0.1.1   |__+1__ |        |     |
 |[bspcov](problems.md#bspcov)|1.0.3   |__+1__ |        |     |
-|[cheese](problems.md#cheese)|0.1.3   |__+2__ |        |     |
-|[CiteSource](problems.md#citesource)|0.2.1   |__+1__ |        |     |
 |[colorednoise](problems.md#colorednoise)|1.1.2   |__+3__ |        |1    |
 |[crossmap](problems.md#crossmap)|0.5.0   |__+2__ |        |     |
-|[csvwr](problems.md#csvwr)|0.1.7   |__+1__ |        |     |
 |[datadogr](problems.md#datadogr)|0.1.2   |__+1__ |        |     |
 |[describedata](problems.md#describedata)|0.1.1   |__+2__ |        |     |
 |[fakir](problems.md#fakir)|1.0.0   |__+3__ |        |1    |
-|[finnts](problems.md#finnts)|0.7.0   |__+2__ |        |     |
 |[flipr](problems.md#flipr)|0.3.3   |__+1__ |        |     |
 |[fuzzr](problems.md#fuzzr)|0.2.2   |__+3__ |        |     |
-|[GitStats](problems.md#gitstats)|2.5.2   |__+1__ |        |     |
 |[hablar](problems.md#hablar)|0.3.2   |__+1__ |        |     |
 |[IOBR](problems.md#iobr)|2.2.4   |__+1__ |        |     |
 |[kntnr](problems.md#kntnr)|0.4.4   |__+1__ |        |     |
 |[longke](problems.md#longke)|0.1.0   |__+1__ |        |     |
-|[LTFHPlus](problems.md#ltfhplus)|2.2.0   |__+1__ |        |     |
-|[metR](problems.md#metr)|0.19.0  |__+2__ |        |     |
 |[NetCoupler](problems.md#netcoupler)|0.1.1   |__+3__ |        |     |
 |[optic](problems.md#optic)|1.0.1   |__+3__ |        |     |
 |[pammtools](problems.md#pammtools)|0.8.1   |__+2__ |        |     |

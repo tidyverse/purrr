@@ -19,7 +19,7 @@ Run `revdepcheck::cloud_details(, "aggreCAT")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:23:38 UTC
+* current time: 2026-12-14 13:44:35 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -49,7 +49,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:23:22 UTC
+* current time: 2026-12-14 13:44:17 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -89,7 +89,7 @@ Run `revdepcheck::cloud_details(, "b3gbi")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:27:47 UTC
+* current time: 2026-12-14 13:48:35 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -119,7 +119,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:15 UTC
+* current time: 2026-12-14 13:44:55 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -159,7 +159,7 @@ Run `revdepcheck::cloud_details(, "bml")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:22:45 UTC
+* current time: 2026-12-14 13:42:29 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -189,7 +189,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:22:29 UTC
+* current time: 2026-12-14 13:42:12 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -229,7 +229,7 @@ Run `revdepcheck::cloud_details(, "broom.mixed")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:26:48 UTC
+* current time: 2026-12-14 14:08:27 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -259,7 +259,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:40 UTC
+* current time: 2026-12-14 14:06:16 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -299,7 +299,7 @@ Run `revdepcheck::cloud_details(, "deepSTRAPP")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:25:24 UTC
+* current time: 2026-12-14 13:48:28 UTC
 * using option ‘--no-manual’
 ...
 * checking line endings in C/C++/Fortran sources/headers ... OK
@@ -329,7 +329,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:22:46 UTC
+* current time: 2026-12-14 13:44:06 UTC
 * using option ‘--no-manual’
 ...
 * checking line endings in C/C++/Fortran sources/headers ... OK
@@ -368,7 +368,7 @@ Run `revdepcheck::cloud_details(, "ern")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:28 UTC
+* current time: 2026-12-14 13:43:21 UTC
 * using option ‘--no-manual’
 ...
 * this is package ‘ern’ version ‘2.1.2’
@@ -398,7 +398,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:12 UTC
+* current time: 2026-12-14 13:43:01 UTC
 * using option ‘--no-manual’
 ...
 * this is package ‘ern’ version ‘2.1.2’
@@ -437,7 +437,7 @@ Run `revdepcheck::cloud_details(, "expertsurv")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:28:32 UTC
+* current time: 2026-12-14 13:47:32 UTC
 * using option ‘--no-manual’
 ...
 * checking line endings in C/C++/Fortran sources/headers ... OK
@@ -467,7 +467,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:26:09 UTC
+* current time: 2026-12-14 13:45:05 UTC
 * using option ‘--no-manual’
 ...
 * checking line endings in C/C++/Fortran sources/headers ... OK
@@ -483,6 +483,60 @@ Status: OK
 
 
 
+
+
+```
+# important (0.2.2)
+
+* GitHub: <https://github.com/tidymodels/important>
+* Email: <mailto:max@posit.co>
+* GitHub mirror: <https://github.com/cran/important>
+
+Run `revdepcheck::cloud_details(, "important")` for more info
+
+## In both
+
+*   checking whether package ‘important’ can be installed ... ERROR
+     ```
+     Installation failed.
+     See ‘/tmp/workdir/important/new/important.Rcheck/00install.out’ for details.
+     ```
+
+## Installation
+
+### Devel
+
+```
+* installing *source* package ‘important’ ...
+** this is package ‘important’ version ‘0.2.2’
+** package ‘important’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+Error: package or namespace load failed for ‘recipes’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ there is no package called ‘future.apply’
+Execution halted
+ERROR: lazy loading failed for package ‘important’
+* removing ‘/tmp/workdir/important/new/important.Rcheck/important’
+
+
+```
+### CRAN
+
+```
+* installing *source* package ‘important’ ...
+** this is package ‘important’ version ‘0.2.2’
+** package ‘important’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+Error: package or namespace load failed for ‘recipes’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ there is no package called ‘future.apply’
+Execution halted
+ERROR: lazy loading failed for package ‘important’
+* removing ‘/tmp/workdir/important/old/important.Rcheck/important’
 
 
 ```
@@ -507,7 +561,7 @@ Run `revdepcheck::cloud_details(, "jagstargets")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:58 UTC
+* current time: 2026-12-14 13:43:49 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -537,7 +591,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:40 UTC
+* current time: 2026-12-14 13:43:31 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -588,11 +642,11 @@ using C++17
 
 
 ...
-/tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:22:0:   required from ‘double stan::mcmc::dense_e_metric<Model, BaseRNG>::T(stan::mcmc::dense_e_point&) [with Model = model_survival_param_namespace::model_survival_param; BaseRNG = boost::random::additive_combine_engine<boost::random::linear_congruential_engine<unsigned int, 40014, 0, 2147483563>, boost::random::linear_congruential_engine<unsigned int, 40692, 0, 2147483399> >]’
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/ProductEvaluators.h:35:90:   required from ‘Eigen::internal::evaluator<Eigen::Product<Lhs, Rhs, Option> >::evaluator(const XprType&) [with Lhs = Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>; Rhs = Eigen::Matrix<double, -1, 1>; int Options = 0; XprType = Eigen::Product<Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>, Eigen::Matrix<double, -1, 1>, 0>]’
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/Product.h:262:22:   required from ‘Eigen::internal::dense_product_base<Lhs, Rhs, Option, 6>::operator const Scalar() const [with Lhs = Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>; Rhs = Eigen::Matrix<double, -1, 1>; int Option = 0; Scalar = double]’
+/tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:22:0:   required from ‘double stan::mcmc::dense_e_metric<Model, BaseRNG>::T(stan::mcmc::dense_e_point&) [with Model = model_survival_param_namespace::model_survival_param; BaseRNG = boost::random::mixmax_engine<17, 36, 0>]’
 /tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:21:0:   required from here
-/tmp/r-deps/RcppEigen/include/Eigen/src/Core/DenseCoeffsBase.h:654:74: warning: ignoring attributes on template argument ‘Eigen::internal::packet_traits<double>::type’ {aka ‘__m128d’} [-Wignored-attributes]
-  654 |   return internal::first_aligned<int(unpacket_traits<DefaultPacketType>::alignment),Derived>(m);
-      |                                                                          ^~~~~~~~~
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/DenseCoeffsBase.h:62:7: warning: ignoring attributes on template argument ‘Eigen::internal::packet_traits<double>::type’ {aka ‘__m128d’} [-Wignored-attributes]
 g++: fatal error: Killed signal terminated program cc1plus
 compilation terminated.
 make: *** [/opt/R/4.6.0/lib/R/etc/Makeconf:197: stanExports_survival_param.o] Error 1
@@ -615,11 +669,11 @@ using C++17
 
 
 ...
-/tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:22:0:   required from ‘double stan::mcmc::dense_e_metric<Model, BaseRNG>::T(stan::mcmc::dense_e_point&) [with Model = model_survival_param_namespace::model_survival_param; BaseRNG = boost::random::additive_combine_engine<boost::random::linear_congruential_engine<unsigned int, 40014, 0, 2147483563>, boost::random::linear_congruential_engine<unsigned int, 40692, 0, 2147483399> >]’
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/ProductEvaluators.h:35:90:   required from ‘Eigen::internal::evaluator<Eigen::Product<Lhs, Rhs, Option> >::evaluator(const XprType&) [with Lhs = Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>; Rhs = Eigen::Matrix<double, -1, 1>; int Options = 0; XprType = Eigen::Product<Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>, Eigen::Matrix<double, -1, 1>, 0>]’
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/Product.h:262:22:   required from ‘Eigen::internal::dense_product_base<Lhs, Rhs, Option, 6>::operator const Scalar() const [with Lhs = Eigen::Product<Eigen::CwiseBinaryOp<Eigen::internal::scalar_product_op<double, double>, const Eigen::CwiseNullaryOp<Eigen::internal::scalar_constant_op<double>, const Eigen::Matrix<double, 1, -1> >, const Eigen::Transpose<Eigen::Matrix<double, -1, 1> > >, Eigen::Matrix<double, -1, -1>, 0>; Rhs = Eigen::Matrix<double, -1, 1>; int Option = 0; Scalar = double]’
+/tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:22:0:   required from ‘double stan::mcmc::dense_e_metric<Model, BaseRNG>::T(stan::mcmc::dense_e_point&) [with Model = model_survival_param_namespace::model_survival_param; BaseRNG = boost::random::mixmax_engine<17, 36, 0>]’
 /tmp/r-deps/StanHeaders/include/src/stan/mcmc/hmc/hamiltonians/dense_e_metric.hpp:21:0:   required from here
-/tmp/r-deps/RcppEigen/include/Eigen/src/Core/DenseCoeffsBase.h:654:74: warning: ignoring attributes on template argument ‘Eigen::internal::packet_traits<double>::type’ {aka ‘__m128d’} [-Wignored-attributes]
-  654 |   return internal::first_aligned<int(unpacket_traits<DefaultPacketType>::alignment),Derived>(m);
-      |                                                                          ^~~~~~~~~
+/tmp/r-deps/RcppEigen/include/Eigen/src/Core/DenseCoeffsBase.h:62:7: warning: ignoring attributes on template argument ‘Eigen::internal::packet_traits<double>::type’ {aka ‘__m128d’} [-Wignored-attributes]
 g++: fatal error: Killed signal terminated program cc1plus
 compilation terminated.
 make: *** [/opt/R/4.6.0/lib/R/etc/Makeconf:197: stanExports_survival_param.o] Error 1
@@ -648,7 +702,7 @@ Run `revdepcheck::cloud_details(, "NAPrior")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:22:03 UTC
+* current time: 2026-12-14 13:42:06 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -678,7 +732,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:21:42 UTC
+* current time: 2026-12-14 13:41:46 UTC
 * using option ‘--no-manual’
 ...
 * checking package namespace information ... OK
@@ -694,6 +748,64 @@ Status: 1 ERROR
 
 
 
+
+
+```
+# pep725 (1.1.0)
+
+* GitHub: <https://github.com/matthias-da/pep725>
+* Email: <mailto:matthias.templ@gmail.com>
+* GitHub mirror: <https://github.com/cran/pep725>
+
+Run `revdepcheck::cloud_details(, "pep725")` for more info
+
+## In both
+
+*   checking whether package ‘pep725’ can be installed ... ERROR
+     ```
+     Installation failed.
+     See ‘/tmp/workdir/pep725/new/pep725.Rcheck/00install.out’ for details.
+     ```
+
+## Installation
+
+### Devel
+
+```
+* installing *source* package ‘pep725’ ...
+** this is package ‘pep725’ version ‘1.1.0’
+** package ‘pep725’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** data
+*** moving datasets to lazyload DB
+** inst
+** byte-compile and prepare package for lazy loading
+Error: package or namespace load failed for ‘ggplot2’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ there is no package called ‘R6’
+Execution halted
+ERROR: lazy loading failed for package ‘pep725’
+* removing ‘/tmp/workdir/pep725/new/pep725.Rcheck/pep725’
+
+
+```
+### CRAN
+
+```
+* installing *source* package ‘pep725’ ...
+** this is package ‘pep725’ version ‘1.1.0’
+** package ‘pep725’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** data
+*** moving datasets to lazyload DB
+** inst
+** byte-compile and prepare package for lazy loading
+Error: package or namespace load failed for ‘ggplot2’ in loadNamespace(j <- i[[1L]], c(lib.loc, .libPaths()), versionCheck = vI[[j]]):
+ there is no package called ‘R6’
+Execution halted
+ERROR: lazy loading failed for package ‘pep725’
+* removing ‘/tmp/workdir/pep725/old/pep725.Rcheck/pep725’
 
 
 ```
@@ -718,7 +830,7 @@ Run `revdepcheck::cloud_details(, "reslr")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:25:13 UTC
+* current time: 2026-12-14 13:46:39 UTC
 * using option ‘--no-manual’
 ...
 * this is package ‘reslr’ version ‘0.2.0’
@@ -748,7 +860,7 @@ Status: 1 ERROR
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:24:57 UTC
+* current time: 2026-12-14 13:46:21 UTC
 * using option ‘--no-manual’
 ...
 * this is package ‘reslr’ version ‘0.2.0’
@@ -788,7 +900,7 @@ Run `revdepcheck::cloud_details(, "SCpubr")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:38:53 UTC
+* current time: 2026-12-14 14:00:23 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -818,7 +930,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:36:56 UTC
+* current time: 2026-12-14 13:58:12 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -831,76 +943,6 @@ Status: OK
 * checking re-building of vignette outputs ... OK
 * DONE
 Status: OK
-
-
-
-
-
-```
-# serodynamics (0.1.0)
-
-* GitHub: <https://github.com/UCD-SERG/serodynamics>
-* Email: <mailto:sschildhauer@ucdavis.edu>
-* GitHub mirror: <https://github.com/cran/serodynamics>
-
-Run `revdepcheck::cloud_details(, "serodynamics")` for more info
-
-## Error before installation
-
-### Devel
-
-```
-* using log directory ‘/tmp/workdir/serodynamics/new/serodynamics.Rcheck’
-* using R version 4.6.0 (2026-04-24)
-* using platform: x86_64-pc-linux-gnu
-* R was compiled by
-    gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-    GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-* running under: Ubuntu 24.04.4 LTS
-* using session charset: UTF-8
-* current time: 2026-12-01 02:27:20 UTC
-* using option ‘--no-manual’
-...
-* checking package namespace information ... OK
-* checking package dependencies ... ERROR
-Package required but not available: ‘runjags’
-
-Package suggested but not available for checking: ‘rjags’
-
-See section ‘The DESCRIPTION file’ in the ‘Writing R Extensions’
-manual.
-* DONE
-Status: 1 ERROR
-
-
-
-
-
-```
-### CRAN
-
-```
-* using log directory ‘/tmp/workdir/serodynamics/old/serodynamics.Rcheck’
-* using R version 4.6.0 (2026-04-24)
-* using platform: x86_64-pc-linux-gnu
-* R was compiled by
-    gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-    GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-* running under: Ubuntu 24.04.4 LTS
-* using session charset: UTF-8
-* current time: 2026-12-01 02:27:01 UTC
-* using option ‘--no-manual’
-...
-* checking package namespace information ... OK
-* checking package dependencies ... ERROR
-Package required but not available: ‘runjags’
-
-Package suggested but not available for checking: ‘rjags’
-
-See section ‘The DESCRIPTION file’ in the ‘Writing R Extensions’
-manual.
-* DONE
-Status: 1 ERROR
 
 
 
@@ -928,7 +970,7 @@ Run `revdepcheck::cloud_details(, "tidybayes")` for more info
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:29:16 UTC
+* current time: 2026-12-14 14:11:00 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -958,7 +1000,7 @@ Status: OK
     GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 * running under: Ubuntu 24.04.4 LTS
 * using session charset: UTF-8
-* current time: 2026-12-01 02:26:11 UTC
+* current time: 2026-12-14 14:07:56 UTC
 * using option ‘--no-manual’
 ...
 * checking files in ‘vignettes’ ... OK
@@ -1022,6 +1064,78 @@ Calls: loadNamespace -> withRestarts -> withOneRestart -> doWithOneRestart
 Execution halted
 ERROR: configuration failed for package ‘TriDimRegression’
 * removing ‘/tmp/workdir/TriDimRegression/old/TriDimRegression.Rcheck/TriDimRegression’
+
+
+```
+# WISP.data (1.0.0)
+
+* GitHub: <https://github.com/oggioniale/WISP.data>
+* Email: <mailto:alessandro.oggioni@cnr.it>
+* GitHub mirror: <https://github.com/cran/WISP.data>
+
+Run `revdepcheck::cloud_details(, "WISP.data")` for more info
+
+## In both
+
+*   checking whether package ‘WISP.data’ can be installed ... ERROR
+     ```
+     Installation failed.
+     See ‘/tmp/workdir/WISP.data/new/WISP.data.Rcheck/00install.out’ for details.
+     ```
+
+## Installation
+
+### Devel
+
+```
+* installing *source* package ‘WISP.data’ ...
+** this is package ‘WISP.data’ version ‘1.0.0’
+** package ‘WISP.data’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+...
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+Error: package or namespace load failed for ‘WISP.data’:
+ .onLoad failed in loadNamespace() for 'WISP.data', details:
+  call: NULL
+  error: name "Nephelometric Turbidity Unit" cannot be installed: udunits does not read it as this unit
+Error: loading failed
+Execution halted
+ERROR: loading failed
+* removing ‘/tmp/workdir/WISP.data/new/WISP.data.Rcheck/WISP.data’
+
+
+```
+### CRAN
+
+```
+* installing *source* package ‘WISP.data’ ...
+** this is package ‘WISP.data’ version ‘1.0.0’
+** package ‘WISP.data’ successfully unpacked and MD5 sums checked
+** using staged installation
+** R
+** inst
+** byte-compile and prepare package for lazy loading
+** help
+*** installing help indices
+*** copying figures
+...
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+Error: package or namespace load failed for ‘WISP.data’:
+ .onLoad failed in loadNamespace() for 'WISP.data', details:
+  call: NULL
+  error: name "Nephelometric Turbidity Unit" cannot be installed: udunits does not read it as this unit
+Error: loading failed
+Execution halted
+ERROR: loading failed
+* removing ‘/tmp/workdir/WISP.data/old/WISP.data.Rcheck/WISP.data’
 
 
 ```
