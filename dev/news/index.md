@@ -85,12 +85,6 @@
   now evaluates lazily, allowing composition with functions like
   [`capture.output()`](https://rdrr.io/r/utils/capture.output.html)
   ([\#651](https://github.com/tidyverse/purrr/issues/651)).
-- [`detect()`](https://purrr.tidyverse.org/dev/reference/detect.md),
-  [`detect_index()`](https://purrr.tidyverse.org/dev/reference/detect.md),
-  [`head_while()`](https://purrr.tidyverse.org/dev/reference/head_while.md),
-  and
-  [`tail_while()`](https://purrr.tidyverse.org/dev/reference/head_while.md)
-  have been rewritten in C, significantly improving performance.
 - [`imap_vec()`](https://purrr.tidyverse.org/dev/reference/imap.md)
   gains an explicit `.ptype` parameter to match
   [`map2_vec()`](https://purrr.tidyverse.org/dev/reference/map2.md)
