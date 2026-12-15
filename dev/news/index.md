@@ -2,6 +2,8 @@
 
 ## purrr (development version)
 
+## purrr 1.3.0
+
 ### Lifecycle changes
 
 - All functions and arguments deprecated in purrr 1.0.0 (released
