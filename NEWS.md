@@ -20,7 +20,6 @@
 * `accumulate(.dir = "backward")` now names its output to match the input order, so each name corresponds to the element being accumulated (#1245).
 * `accumulate()` no longer errors when the input has names and the accumulation terminates early with `done()` (#1243).
 * `compose()` now evaluates lazily, allowing composition with functions like `capture.output()` (#651).
-* `detect()`, `detect_index()`, `head_while()`, and `tail_while()` have been rewritten in C, significantly improving performance.
 * `imap_vec()` gains an explicit `.ptype` parameter to match `map2_vec()` (#1244).
 * `keep()`, `discard()`, `compact()`, `modify()`, `modify2()`, `imodify()`, `modify_at()`, `map_if()`, `modify_if()`, `lmap()`, `lmap_if()`, and `lmap_at()` gain an explicit `.progress` parameter (#1249).
 * `map()` and friends now support a named list for `.progress` when running in parallel, and errors raised while collecting parallel results (rather than in a task itself) now keep their original message (#1253).
