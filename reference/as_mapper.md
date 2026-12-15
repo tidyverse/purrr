@@ -24,18 +24,19 @@ as_mapper(.f, ..., .null, .default = NULL)
 
 - .f:
 
-  A function, formula, or vector (not necessarily atomic).
+  A function, specified in one of the following ways:
 
-  If a **function**, it is used as is.
+  - A named function, e.g. `mean`.
 
-  If a **formula**, e.g. `~ .x + 2`, it is converted to a function. No
-  longer recommended.
+  - An anonymous function, e.g. `\(x) x + 1` or `function(x) x + 1`.
 
-  If **character vector**, **numeric vector**, or **list**, it is
-  converted to an extractor function. Character vectors index by name
-  and numeric vectors index by position; use a list to index by position
-  and name at different levels. If a component is not present, the value
-  of `.default` will be returned.
+  - A string, integer, or list, e.g. `"idx"`, `1`, or `list("idx", 1)`
+    which are converted to extractor functions, i.e.
+    `\(x) pluck(x, "idx")`, `\(x) pluck(x, 1)`, and
+    `\(x) pluck(x, "idx", 1)` respectively. Character vectors index by
+    name and numeric vectors index by position; use a list to index by
+    position and name at different levels. If a component is not
+    present, the value of `.default` will be returned.
 
 - ...:
 
@@ -54,33 +55,33 @@ as_mapper(.f, ..., .null, .default = NULL)
 as_mapper(\(x) x + 1)
 #> function (x) 
 #> x + 1
-#> <environment: 0x55d4dcdca8e0>
+#> <environment: 0x5cc1e2e3f930>
 as_mapper(1)
 #> function (x, ...) 
 #> pluck_raw(x, list(1), .default = NULL)
-#> <environment: 0x55d4dcdfb028>
+#> <environment: 0x5cc1e2df7cd8>
 
 as_mapper(c("a", "b", "c"))
 #> function (x, ...) 
 #> pluck_raw(x, list("a", "b", "c"), .default = NULL)
-#> <environment: 0x55d4dce2e420>
+#> <environment: 0x5cc1e2d8e678>
 # Equivalent to function(x) x[["a"]][["b"]][["c"]]
 
 as_mapper(list(1, "a", 2))
 #> function (x, ...) 
 #> pluck_raw(x, list(1, "a", 2), .default = NULL)
-#> <environment: 0x55d4dce67c88>
+#> <environment: 0x5cc1e2d37bc0>
 # Equivalent to function(x) x[[1]][["a"]][[2]]
 
 as_mapper(list(1, attr_getter("a")))
 #> function (x, ...) 
 #> pluck_raw(x, list(1, function (x) 
 #> attr(x, attr, exact = TRUE)), .default = NULL)
-#> <environment: 0x55d4dcea5528>
+#> <environment: 0x5cc1e2cd0cc0>
 # Equivalent to function(x) attr(x[[1]], "a")
 
 as_mapper(c("a", "b", "c"), .default = NA)
 #> function (x, ...) 
 #> pluck_raw(x, list("a", "b", "c"), .default = NA)
-#> <environment: 0x55d4dcee1c38>
+#> <environment: 0x5cc1e2c7c990>
 ```

@@ -20,9 +20,6 @@ negate(.p)
   - An anonymous function, e.g. `\(x) all(x < 0)` or
     `function(x) all(x < 0)`.
 
-  - A formula, e.g. `~ all(.x < 0)`. Use `.x` to refer to the first
-    argument. No longer recommended.
-
 ## Value
 
 A new predicate function.
@@ -49,7 +46,7 @@ Other adverbs:
 ## Examples
 
 ``` r
-x <- list(x = 1:10, y = rbernoulli(10), z = letters)
+x <- list(x = 1:10, y = runif(10) > 0.5, z = letters)
 x |> keep(is.numeric) |> names()
 #> [1] "x"
 x |> keep(negate(is.numeric)) |> names()

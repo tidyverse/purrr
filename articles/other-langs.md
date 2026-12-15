@@ -3,7 +3,7 @@
 purrr draws inspiration from many related tools:
 
 - List operations defined in the Haskell
-  [prelude](http://hackage.haskell.org/package/base-4.7.0.1/docs/Prelude.html#g:11)
+  [prelude](https://hackage.haskell.org/package/base-4.7.0.1/docs/Prelude.html#g:11)
 
 - Scala’s [list
   methods](https://www.scala-lang.org/api/current/index.html).

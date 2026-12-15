@@ -18,7 +18,7 @@ imap_int(.x, .f, ...)
 
 imap_dbl(.x, .f, ...)
 
-imap_vec(.x, .f, ...)
+imap_vec(.x, .f, ..., .ptype = NULL)
 
 iwalk(.x, .f, ...)
 ```
@@ -37,12 +37,6 @@ iwalk(.x, .f, ...)
 
   - An anonymous function, e.g. `\(x, idx) x + idx` or
     `function(x, idx) x + idx`.
-
-  - A formula, e.g. `~ .x + .y`. Use `.x` to refer to the current
-    element and `.y` to refer to the current index. No longer
-    recommended.
-
-  **\[experimental\]**
 
   Wrap a function with
   [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
@@ -65,6 +59,12 @@ iwalk(.x, .f, ...)
 
   This makes it easier to understand which arguments belong to which
   function and will tend to yield better error messages.
+
+- .ptype:
+
+  If `NULL`, the default, the output type is the common type of the
+  elements of the result. Otherwise, supply a "prototype" giving the
+  desired type of output.
 
 ## Value
 

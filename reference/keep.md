@@ -7,11 +7,11 @@
 ## Usage
 
 ``` r
-keep(.x, .p, ...)
+keep(.x, .p, ..., .progress = FALSE)
 
-discard(.x, .p, ...)
+discard(.x, .p, ..., .progress = FALSE)
 
-compact(.x, .p = identity)
+compact(.x, .p = identity, .progress = FALSE)
 ```
 
 ## Arguments
@@ -30,12 +30,22 @@ compact(.x, .p = identity)
   - An anonymous function, e.g. `\(x) all(x < 0)` or
     `function(x) all(x < 0)`.
 
-  - A formula, e.g. `~ all(.x < 0)`. Use `.x` to refer to the first
-    argument. No longer recommended.
+  Wrap a function with
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  to declare that it should be performed in parallel. See
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  for more details. Use of `...` is not permitted in this context.
 
 - ...:
 
   Additional arguments passed on to `.p`.
+
+- .progress:
+
+  Whether to show a progress bar. Use `TRUE` to turn on a basic progress
+  bar, use a string to give it a name, or see
+  [progress_bars](https://purrr.tidyverse.org/reference/progress_bars.md)
+  for more details.
 
 ## Details
 
@@ -47,6 +57,10 @@ names are already taken in R. `keep()` is similar to
 [`Filter()`](https://rdrr.io/r/base/funprog.html), but the argument
 order is more convenient, and the evaluation of the predicate function
 `.p` is stricter.
+
+`.p` is called once for each element of `.x`, as
+`.p(.x[[1]], ...), .p(.x[[2]], ...), ...`, and must return a single
+`TRUE` or `FALSE`.
 
 ## See also
 
@@ -60,10 +74,13 @@ rep(10, 10) |>
   map(sample, 5) |>
   keep(function(x) mean(x) > 6)
 #> [[1]]
-#> [1] 6 7 9 5 8
+#> [1]  5  2  8  6 10
 #> 
 #> [[2]]
-#> [1] 9 8 5 2 7
+#> [1] 4 9 8 5 6
+#> 
+#> [[3]]
+#> [1]  7 10  8  3  4
 #> 
 
 # Or use shorthand form
@@ -71,30 +88,22 @@ rep(10, 10) |>
   map(sample, 5) |>
   keep(\(x) mean(x) > 6)
 #> [[1]]
-#> [1] 10  9  6  4  7
+#> [1] 10  8  9  5  1
 #> 
 #> [[2]]
-#> [1]  8  2  7  5 10
+#> [1]  2 10  7  5  8
 #> 
 
 # Using a string instead of a function will select all list elements
 # where that subelement is TRUE
-x <- rerun(5, a = rbernoulli(1), b = sample(10))
-#> Warning: `rerun()` was deprecated in purrr 1.0.0.
-#> ℹ Please use `map()` instead.
-#>   # Previously
-#>   rerun(5, a = rbernoulli(1), b = sample(10))
-#> 
-#>   # Now
-#>   map(1:5, ~ list(a = rbernoulli(1), b = sample(10)))
-#> Warning: `rbernoulli()` was deprecated in purrr 1.0.0.
+x <- map(1:5, \(.x) list(a = runif(1) > 0.5, b = sample(10)))
 x
 #> [[1]]
 #> [[1]]$a
-#> [1] TRUE
+#> [1] FALSE
 #> 
 #> [[1]]$b
-#>  [1]  2  9  5  6  1  8  7  4  3 10
+#>  [1]  1  7  4  5  3  9  2 10  8  6
 #> 
 #> 
 #> [[2]]
@@ -102,15 +111,15 @@ x
 #> [1] FALSE
 #> 
 #> [[2]]$b
-#>  [1]  2 10  3  5  4  8  7  6  9  1
+#>  [1]  4  8  9 10  7  3  2  5  1  6
 #> 
 #> 
 #> [[3]]
 #> [[3]]$a
-#> [1] TRUE
+#> [1] FALSE
 #> 
 #> [[3]]$b
-#>  [1]  2  9  1  5  4  6  3  8  7 10
+#>  [1]  3  9  6 10  2  5  8  4  7  1
 #> 
 #> 
 #> [[4]]
@@ -118,49 +127,26 @@ x
 #> [1] FALSE
 #> 
 #> [[4]]$b
-#>  [1]  9  3  6  2  1  7  5  8 10  4
+#>  [1]  2 10  1  5  6  9  4  7  3  8
 #> 
 #> 
 #> [[5]]
 #> [[5]]$a
-#> [1] TRUE
+#> [1] FALSE
 #> 
 #> [[5]]$b
-#>  [1]  3  5  2  8  6  1  7 10  4  9
+#>  [1]  7  9  6  4  8  2  1  5 10  3
 #> 
 #> 
 x |> keep("a")
-#> [[1]]
-#> [[1]]$a
-#> [1] TRUE
-#> 
-#> [[1]]$b
-#>  [1]  2  9  5  6  1  8  7  4  3 10
-#> 
-#> 
-#> [[2]]
-#> [[2]]$a
-#> [1] TRUE
-#> 
-#> [[2]]$b
-#>  [1]  2  9  1  5  4  6  3  8  7 10
-#> 
-#> 
-#> [[3]]
-#> [[3]]$a
-#> [1] TRUE
-#> 
-#> [[3]]$b
-#>  [1]  3  5  2  8  6  1  7 10  4  9
-#> 
-#> 
+#> list()
 x |> discard("a")
 #> [[1]]
 #> [[1]]$a
 #> [1] FALSE
 #> 
 #> [[1]]$b
-#>  [1]  2 10  3  5  4  8  7  6  9  1
+#>  [1]  1  7  4  5  3  9  2 10  8  6
 #> 
 #> 
 #> [[2]]
@@ -168,7 +154,31 @@ x |> discard("a")
 #> [1] FALSE
 #> 
 #> [[2]]$b
-#>  [1]  9  3  6  2  1  7  5  8 10  4
+#>  [1]  4  8  9 10  7  3  2  5  1  6
+#> 
+#> 
+#> [[3]]
+#> [[3]]$a
+#> [1] FALSE
+#> 
+#> [[3]]$b
+#>  [1]  3  9  6 10  2  5  8  4  7  1
+#> 
+#> 
+#> [[4]]
+#> [[4]]$a
+#> [1] FALSE
+#> 
+#> [[4]]$b
+#>  [1]  2 10  1  5  6  9  4  7  3  8
+#> 
+#> 
+#> [[5]]
+#> [[5]]$a
+#> [1] FALSE
+#> 
+#> [[5]]$b
+#>  [1]  7  9  6  4  8  2  1  5 10  3
 #> 
 #> 
 

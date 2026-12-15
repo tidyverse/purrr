@@ -20,11 +20,11 @@ This has several advantages:
 ## Usage
 
 ``` r
-lmap(.x, .f, ...)
+lmap(.x, .f, ..., .progress = FALSE)
 
-lmap_if(.x, .p, .f, ..., .else = NULL)
+lmap_if(.x, .p, .f, ..., .else = NULL, .progress = FALSE)
 
-lmap_at(.x, .at, .f, ...)
+lmap_at(.x, .at, .f, ..., .progress = FALSE)
 ```
 
 ## Arguments
@@ -54,14 +54,34 @@ lmap_at(.x, .at, .f, ...)
   This makes it easier to understand which arguments belong to which
   function and will tend to yield better error messages.
 
+- .progress:
+
+  Whether to show a progress bar. Use `TRUE` to turn on a basic progress
+  bar, use a string to give it a name, or see
+  [progress_bars](https://purrr.tidyverse.org/reference/progress_bars.md)
+  for more details.
+
 - .p:
 
-  A single predicate function, a formula describing such a predicate
-  function, or a logical vector of the same length as `.x`.
-  Alternatively, if the elements of `.x` are themselves lists of
-  objects, a string indicating the name of a logical element in the
-  inner lists. Only those elements where `.p` evaluates to `TRUE` will
-  be modified.
+  A predicate function specified in one of the following ways:
+
+  - A named function, e.g. `is.character`.
+
+  - An anonymous function, e.g. `\(x) all(x < 0)` or
+    `function(x) all(x < 0)`.
+
+  - A logical vector of the same length as `.x`.
+
+  - A string, if the elements of `.x` are themselves lists of objects,
+    giving the name of a logical element in the inner lists.
+
+  Only those elements where `.p` evaluates to `TRUE` will be modified.
+
+  Wrap a function with
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  to declare that it should be performed in parallel. See
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  for more details. Use of `...` is not permitted in this context.
 
 - .else:
 
@@ -72,10 +92,6 @@ lmap_at(.x, .at, .f, ...)
   A logical, integer, or character vector giving the elements to select.
   Alternatively, a function that takes a vector of names, and returns a
   logical, integer, or character vector of elements to select.
-
-  **\[deprecated\]**: if the tidyselect package is installed, you can
-  use [`vars()`](https://dplyr.tidyverse.org/reference/vars.html) and
-  tidyselect helpers to select elements.
 
 ## Value
 

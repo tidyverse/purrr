@@ -38,16 +38,11 @@ modify_depth(.x, .depth, .f, ..., .ragged = .depth < 0, .is_node = NULL)
 
   - An anonymous function, e.g. `\(x) x + 1` or `function(x) x + 1`.
 
-  - A formula, e.g. `~ .x + 1`. Use `.x` to refer to the first argument.
-    No longer recommended.
-
   - A string, integer, or list, e.g. `"idx"`, `1`, or `list("idx", 1)`
     which are shorthand for `\(x) pluck(x, "idx")`, `\(x) pluck(x, 1)`,
     and `\(x) pluck(x, "idx", 1)` respectively. Optionally supply
     `.default` to set a default value if the indexed element is `NULL`
     or does not exist.
-
-  **\[experimental\]**
 
   Wrap a function with
   [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)

@@ -1,5 +1,119 @@
 # Changelog
 
+## purrr 1.3.0
+
+### Lifecycle changes
+
+- All functions and arguments deprecated in purrr 1.0.0 (released
+  December 2022) are now defunct, so calling them throws an error. They
+  will be removed in a future release. This includes `cross*()`,
+  [`flatten_raw()`](https://purrr.tidyverse.org/reference/map_raw.md),
+  [`invoke()`](https://purrr.tidyverse.org/reference/invoke.md),
+  [`invoke_map()`](https://purrr.tidyverse.org/reference/invoke.md) (and
+  its typed variants except
+  [`invoke_map_df()`](https://purrr.tidyverse.org/reference/invoke.md)
+  and
+  [`invoke_map_dfc()`](https://purrr.tidyverse.org/reference/invoke.md)),
+  `lift_*()`, `*map*_raw()`,
+  [`prepend()`](https://purrr.tidyverse.org/reference/prepend.md),
+  [`rbernoulli()`](https://purrr.tidyverse.org/reference/rbernoulli.md),
+  [`rdunif()`](https://purrr.tidyverse.org/reference/rdunif.md),
+  [`rerun()`](https://purrr.tidyverse.org/reference/rerun.md),
+  [`splice()`](https://purrr.tidyverse.org/reference/splice.md),
+  [`update_list()`](https://purrr.tidyverse.org/reference/update_list.md),
+  [`vec_depth()`](https://purrr.tidyverse.org/reference/pluck_depth.md),
+  [`when()`](https://purrr.tidyverse.org/reference/when.md), and using
+  [`vars()`](https://dplyr.tidyverse.org/reference/vars.html) in `.at`.
+- [`list_along()`](https://purrr.tidyverse.org/reference/along.md),
+  [`invoke_map_df()`](https://purrr.tidyverse.org/reference/invoke.md),
+  and
+  [`invoke_map_dfc()`](https://purrr.tidyverse.org/reference/invoke.md)
+  now always warn about their deprecation, as does supplying pairlists,
+  calls, or expressions to
+  [`map()`](https://purrr.tidyverse.org/reference/map.md) and friends.
+- All [`map()`](https://purrr.tidyverse.org/reference/map.md) functions
+  now have less overhead, particularly on unclassed vectors, so they run
+  faster when `.f` itself is very fast, as in the common cases of
+  `map(x, names)` or `map_lgl(x, is.null)`
+  ([\#1263](https://github.com/tidyverse/purrr/issues/1263), with an
+  assist from [@ErdaradunGaztea](https://github.com/ErdaradunGaztea)).
+  As a side effect, `.f` is now called as `.f(.x_i, ...)` (with `...`
+  omitted when empty) rather than `.f(.x[[i]], ...)`, which affects code
+  that uses [`substitute()`](https://rdrr.io/r/base/substitute.html),
+  [`match.call()`](https://rdrr.io/r/base/match.call.html), or
+  [`sys.call()`](https://rdrr.io/r/base/sys.parent.html).
+
+### Parallel maps
+
+- [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  and parallel maps are no longer experimental. They no longer require
+  any additional packages, as mirai and carrier are now imported by
+  purrr.
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  now accepts existing functions, so `.f` no longer needs to be defined
+  inside the call.
+- [`compact()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`discard()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`keep()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`map_if()`](https://purrr.tidyverse.org/reference/map_if.md), and
+  [`modify_if()`](https://purrr.tidyverse.org/reference/modify.md) now
+  support parallel predicates wrapped with
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  ([\#1252](https://github.com/tidyverse/purrr/issues/1252)).
+- Parallel maps created with
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  can now use a shared progress bar.
+
+### Minor improvements and bug fixes
+
+- Internal parameters are now passed by name so they can’t be
+  overwritten when the user passes an argument of the same name to `...`
+  ([\#1248](https://github.com/tidyverse/purrr/issues/1248)).
+- `accumulate(.dir = "backward")` now names its output to match the
+  input order, so each name corresponds to the element being accumulated
+  ([\#1245](https://github.com/tidyverse/purrr/issues/1245)).
+- [`accumulate()`](https://purrr.tidyverse.org/reference/accumulate.md)
+  no longer errors when the input has names and the accumulation
+  terminates early with
+  [`done()`](https://rlang.r-lib.org/reference/done.html)
+  ([\#1243](https://github.com/tidyverse/purrr/issues/1243)).
+- [`compose()`](https://purrr.tidyverse.org/reference/compose.md) now
+  evaluates lazily, allowing composition with functions like
+  [`capture.output()`](https://rdrr.io/r/utils/capture.output.html)
+  ([\#651](https://github.com/tidyverse/purrr/issues/651)).
+- [`detect()`](https://purrr.tidyverse.org/reference/detect.md),
+  [`detect_index()`](https://purrr.tidyverse.org/reference/detect.md),
+  [`head_while()`](https://purrr.tidyverse.org/reference/head_while.md),
+  and
+  [`tail_while()`](https://purrr.tidyverse.org/reference/head_while.md)
+  have been rewritten in C, significantly improving performance.
+- [`imap_vec()`](https://purrr.tidyverse.org/reference/imap.md) gains an
+  explicit `.ptype` parameter to match
+  [`map2_vec()`](https://purrr.tidyverse.org/reference/map2.md)
+  ([\#1244](https://github.com/tidyverse/purrr/issues/1244)).
+- [`keep()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`discard()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`compact()`](https://purrr.tidyverse.org/reference/keep.md),
+  [`modify()`](https://purrr.tidyverse.org/reference/modify.md),
+  [`modify2()`](https://purrr.tidyverse.org/reference/modify.md),
+  [`imodify()`](https://purrr.tidyverse.org/reference/modify.md),
+  [`modify_at()`](https://purrr.tidyverse.org/reference/modify.md),
+  [`map_if()`](https://purrr.tidyverse.org/reference/map_if.md),
+  [`modify_if()`](https://purrr.tidyverse.org/reference/modify.md),
+  [`lmap()`](https://purrr.tidyverse.org/reference/lmap.md),
+  [`lmap_if()`](https://purrr.tidyverse.org/reference/lmap.md), and
+  [`lmap_at()`](https://purrr.tidyverse.org/reference/lmap.md) gain an
+  explicit `.progress` parameter
+  ([\#1249](https://github.com/tidyverse/purrr/issues/1249)).
+- [`map()`](https://purrr.tidyverse.org/reference/map.md) and friends
+  now support a named list for `.progress` when running in parallel, and
+  errors raised while collecting parallel results (rather than in a task
+  itself) now keep their original message
+  ([\#1253](https://github.com/tidyverse/purrr/issues/1253)).
+- [`pmap()`](https://purrr.tidyverse.org/reference/pmap.md) now passes
+  `user_env` to the vctrs compatibility helpers, fixing a spurious
+  “argument `user_env` is missing” error when given a pairlist.
+
 ## purrr 1.2.2
 
 CRAN release: 2026-04-10
@@ -37,7 +151,7 @@ CRAN release: 2025-11-04
   [`vec_depth()`](https://purrr.tidyverse.org/reference/pluck_depth.md).
 
 - [`map_chr()`](https://purrr.tidyverse.org/reference/map.md) no longer
-  from logical, integer, or double to strings.
+  coerces from logical, integer, or double to strings.
 
 - [`every()`](https://purrr.tidyverse.org/reference/every.md),
   [`some()`](https://purrr.tidyverse.org/reference/every.md), and
@@ -857,6 +971,7 @@ syntax to control the position of partialised arguments.
   soft-deprecated in favour of quasiquotation:
 
   ``` r
+
   # Before
   partial(fn, u = runif(1), n = rnorm(1), .lazy = FALSE)
 
@@ -1011,6 +1126,7 @@ We have standardised the purrr API for reverse iteration with a common
 
   reduce(1:3, f, .dir = “backward”)
 
+
       Note that the details of the computation have changed. Whereas
       `reduce_right()` computed `f(f(3, 2), 1)`, it now computes `f(1,
       f(2, 3))`. This is the standard way of reducing from the right.
@@ -1094,6 +1210,7 @@ to be maintained indefinitely in the package.
   function call built from its inputs and supports tidy dots:
 
   ``` r
+
   # Before:
   invoke(mean, list(na.rm = TRUE), x = 1:10)
 
@@ -1112,6 +1229,7 @@ to be maintained indefinitely in the package.
   [`exec()`](https://rlang.r-lib.org/reference/exec.html):
 
   ``` r
+
   # Before:
   invoke_map(fns, list(args))
   invoke_map(fns, list(args1, args2))

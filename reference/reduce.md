@@ -21,9 +21,14 @@ reduce2(.x, .y, .f, ..., .init)
 
 - .f:
 
-  For `reduce()`, a 2-argument function. The function will be passed the
-  accumulated value as the first argument and the "next" value as the
-  second argument.
+  A function, specified in one of the following ways:
+
+  - A named function.
+
+  - An anonymous function, e.g. `\(x, y) x + y` or
+    `function(x, y) x + y`. For `reduce()`, a 2-argument function. The
+    function will be passed the accumulated value as the first argument
+    and the "next" value as the second argument.
 
   For `reduce2()`, a 3-argument function. The function will be passed
   the accumulated value as the first argument, the next value of `.x` as
@@ -98,7 +103,7 @@ for a version that returns all intermediate values of the reduction.
 # By ignoring the input vector (nxt), you can turn output of one step into
 # the input for the next. This code takes 10 steps of a random walk:
 reduce(1:10, \(acc, nxt) acc + rnorm(1), .init = 0)
-#> [1] 5.293988
+#> [1] -1.324202
 
 # When the operation is associative, the direction of reduction
 # does not matter:

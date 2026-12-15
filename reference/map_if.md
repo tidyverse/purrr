@@ -13,7 +13,7 @@ same length as the input.
 ## Usage
 
 ``` r
-map_if(.x, .p, .f, ..., .else = NULL)
+map_if(.x, .p, .f, ..., .else = NULL, .progress = FALSE)
 
 map_at(.x, .at, .f, ..., .progress = FALSE)
 ```
@@ -26,12 +26,25 @@ map_at(.x, .at, .f, ..., .progress = FALSE)
 
 - .p:
 
-  A single predicate function, a formula describing such a predicate
-  function, or a logical vector of the same length as `.x`.
-  Alternatively, if the elements of `.x` are themselves lists of
-  objects, a string indicating the name of a logical element in the
-  inner lists. Only those elements where `.p` evaluates to `TRUE` will
-  be modified.
+  A predicate function specified in one of the following ways:
+
+  - A named function, e.g. `is.character`.
+
+  - An anonymous function, e.g. `\(x) all(x < 0)` or
+    `function(x) all(x < 0)`.
+
+  - A logical vector of the same length as `.x`.
+
+  - A string, if the elements of `.x` are themselves lists of objects,
+    giving the name of a logical element in the inner lists.
+
+  Only those elements where `.p` evaluates to `TRUE` will be modified.
+
+  Wrap a function with
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  to declare that it should be performed in parallel. See
+  [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
+  for more details. Use of `...` is not permitted in this context.
 
 - .f:
 
@@ -41,16 +54,11 @@ map_at(.x, .at, .f, ..., .progress = FALSE)
 
   - An anonymous function, e.g. `\(x) x + 1` or `function(x) x + 1`.
 
-  - A formula, e.g. `~ .x + 1`. Use `.x` to refer to the first argument.
-    No longer recommended.
-
   - A string, integer, or list, e.g. `"idx"`, `1`, or `list("idx", 1)`
     which are shorthand for `\(x) pluck(x, "idx")`, `\(x) pluck(x, 1)`,
     and `\(x) pluck(x, "idx", 1)` respectively. Optionally supply
     `.default` to set a default value if the indexed element is `NULL`
     or does not exist.
-
-  **\[experimental\]**
 
   Wrap a function with
   [`in_parallel()`](https://purrr.tidyverse.org/reference/in_parallel.md)
@@ -78,22 +86,18 @@ map_at(.x, .at, .f, ..., .progress = FALSE)
 
   A function applied to elements of `.x` for which `.p` returns `FALSE`.
 
-- .at:
-
-  A logical, integer, or character vector giving the elements to select.
-  Alternatively, a function that takes a vector of names, and returns a
-  logical, integer, or character vector of elements to select.
-
-  **\[deprecated\]**: if the tidyselect package is installed, you can
-  use [`vars()`](https://dplyr.tidyverse.org/reference/vars.html) and
-  tidyselect helpers to select elements.
-
 - .progress:
 
   Whether to show a progress bar. Use `TRUE` to turn on a basic progress
   bar, use a string to give it a name, or see
   [progress_bars](https://purrr.tidyverse.org/reference/progress_bars.md)
   for more details.
+
+- .at:
+
+  A logical, integer, or character vector giving the elements to select.
+  Alternatively, a function that takes a vector of names, and returns a
+  logical, integer, or character vector of elements to select.
 
 ## See also
 
