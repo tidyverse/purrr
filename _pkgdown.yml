@@ -24,6 +24,8 @@ home:
 
 news:
   releases:
+  - text: "Version 1.3.0"
+    href: https://opensource.posit.co/blog/2026-12-15_purrr-1-3-0/
   - text: "Version 1.2.0"
     href: https://www.tidyverse.org/blog/2025/11/purrr-1-2-0/
   - text: "Version 1.1.0"
