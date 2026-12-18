@@ -87,6 +87,10 @@ test_that("but data.frames are not", {
   # unless you really want it
   out <- list_modify(x1, !!!x2, .is_node = is.list)
   expect_equal(out, list(x = data.frame(x = 1, y = 2)))
+
+  # at any depth
+  out <- list_modify(list(a = x1), a = x2, .is_node = is.list)
+  expect_equal(out, list(a = list(x = data.frame(x = 1, y = 2))))
 })
 
 test_that("list_modify() validates inputs", {

@@ -99,7 +99,12 @@ list_recurse <- function(
     if (is_zap(y_i)) {
       x[[i]] <- NULL
     } else if (recurse && is_node(x_i) && is_node(y_i)) {
-      list_slice2(x, i) <- list_recurse(x_i, y_i, base_f)
+      list_slice2(x, i) <- list_recurse(
+        x_i,
+        y_i,
+        base_f,
+        is_node = is_node
+      )
     } else {
       list_slice2(x, i) <- base_f(x_i, y_i)
     }

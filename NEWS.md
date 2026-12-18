@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `list_modify()` and `list_merge()` now apply `.is_node` at every level, not just the first (@greglum).
+
 # purrr 1.3.0
 
 ## Lifecycle changes
