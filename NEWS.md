@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `lmap_if()` with `.progress = TRUE` no longer errors when some elements don't match `.p` (@greglum).
+
 # purrr 1.3.0
 
 ## Lifecycle changes

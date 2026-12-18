@@ -66,8 +66,8 @@ lmap_if <- function(.x, .p, .f, ..., .else = NULL, .progress = FALSE) {
 #' @rdname lmap
 #' @export
 lmap_at <- function(.x, .at, .f, ..., .progress = FALSE) {
-  .progress <- as_progress(.progress, total = length(.x))
   where <- where_at(.x, .at)
+  .progress <- as_progress(.progress, total = sum(where))
   lmap_helper(.x, .ind = where, .f, ..., .else = NULL, .progress = .progress)
 }
 
@@ -87,14 +87,14 @@ lmap_helper <- function(
 
   out <- vector("list", length(.x))
   for (i in seq_along(.x)) {
-    progress_tick(.progress)
-
     if (.ind[[i]]) {
       res <- .f(.x[i], ...)
+      progress_tick(.progress)
     } else if (is.null(.else)) {
       res <- .x[i]
     } else {
       res <- .else(.x[i], ...)
+      progress_tick(.progress)
     }
 
     if (!is.list(res)) {

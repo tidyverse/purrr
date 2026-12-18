@@ -68,6 +68,12 @@ test_that("lmap functions show progress", {
   expect_no_error(lmap_at(x, 1, as.list, .progress = TRUE))
 })
 
+test_that("lmap_if() and lmap_at() only show progress for selected elements", {
+  x <- list(a = 1, b = "x", c = 2)
+  expect_equal(lmap_if(x, is.double, as.list, .progress = TRUE), x)
+  expect_equal(lmap_at(x, c("a", "c"), as.list, .progress = TRUE), x)
+})
+
 test_that("lmap checks .progress", {
   expect_snapshot(lmap(list(1), as.list, .progress = 1), error = TRUE)
 })
