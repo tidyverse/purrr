@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `assign_in()` and `modify_in()` now count negative positions from the end, matching `pluck()`.
+
 # purrr 1.3.0
 
 ## Lifecycle changes

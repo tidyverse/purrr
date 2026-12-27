@@ -56,17 +56,27 @@ assign_in <- function(x, where, value) {
       "{.arg where} must contain at least one element.",
       arg = "where"
     )
-  } else if (n > 1) {
-    old <- pluck(x, where[[1]], .default = list())
+  }
+
+  i <- where[[1]]
+  if (is.numeric(i)) {
+    check_number_whole(i, min = -length(x), arg = "where")
+    if (i < 0) {
+      i <- length(x) + i + 1
+    }
+  }
+
+  if (n > 1) {
+    old <- pluck(x, i, .default = list())
     if (!is_zap(value) || !identical(old, list())) {
       value <- assign_in(old, where[-1], value)
     }
   }
 
   if (is_zap(value)) {
-    x[[where[[1]]]] <- NULL
+    x[[i]] <- NULL
   } else {
-    list_slice2(x, where[[1]]) <- value
+    list_slice2(x, i) <- value
   }
 
   x

@@ -23,6 +23,14 @@ test_that("can assign NULL (#636)", {
   )
 })
 
+test_that("negative positions assign from the end", {
+  x <- list(1, 2, 3)
+  expect_identical(assign_in(x, -1, NULL), list(1, 2, NULL))
+  expect_identical(assign_in(list(x), c(-1, -2), 4), list(list(1, 4, 3)))
+  expect_identical(assign_in(x, -1, zap()), list(1, 2))
+  expect_error(assign_in(x, -5, NULL), class = "rlang_error")
+})
+
 test_that("can remove elements with zap()", {
   expect_equal(
     assign_in(list(x = 1, y = 2), 1, value = zap()),
