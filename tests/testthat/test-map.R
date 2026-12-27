@@ -106,6 +106,7 @@ test_that("map() always returns a list", {
 test_that("types automatically coerced correctly", {
   expect_identical(map_lgl(c(NA, 0, 1), identity), c(NA, FALSE, TRUE))
 
+  expect_error(map_int(-2^31, identity), class = "purrr_error_indexed")
   expect_identical(map_int(c(NA, FALSE, TRUE), identity), c(NA, 0L, 1L))
   expect_identical(map_int(c(NA, 1, 2), identity), c(NA, 1L, 2L))
 
