@@ -59,11 +59,9 @@ assign_in <- function(x, where, value) {
   }
 
   i <- where[[1]]
-  if (is.numeric(i)) {
+  if (is.numeric(i) && any(i < 0, na.rm = TRUE)) {
     check_number_whole(i, min = -length(x), arg = "where")
-    if (i < 0) {
-      i <- length(x) + i + 1
-    }
+    i <- length(x) + i + 1
   }
 
   if (n > 1) {

@@ -1,6 +1,6 @@
 # purrr (development version)
 
-* `assign_in()` and `modify_in()` now count negative positions from the end, matching `pluck()`.
+* `assign_in()` and `modify_in()` now count negative positions from the end of ordinary lists.
 
 # purrr 1.3.0
 
