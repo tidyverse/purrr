@@ -1,6 +1,6 @@
 # purrr (development version)
 
-* `assign_in()` and `modify_in()` now count negative positions from the end of ordinary lists.
+* `assign_in()` and `modify_in()` now count negative positions from the end of ordinary lists (@greglum, #1294).
 
 # purrr 1.3.0
 
