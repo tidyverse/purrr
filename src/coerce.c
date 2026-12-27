@@ -1,6 +1,7 @@
 #define R_NO_REMAP
 #include <R.h>
 #include <Rinternals.h>
+#include <limits.h>
 #include <stdio.h>
 
 #include "conditions.h"
@@ -54,10 +55,8 @@ int real_to_integer(double x, SEXP from, SEXP to, int i) {
   if (R_IsNA(x)) {
     return NA_INTEGER;
   }
-  int out = x;
-
-  if (out == x) {
-    return out;
+  if (x >= -INT_MAX && x <= INT_MAX && (int) x == x) {
+    return (int) x;
   } else {
     cant_coerce(from, to, i);
     return 0;

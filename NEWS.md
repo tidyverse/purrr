@@ -1,5 +1,7 @@
 # purrr (development version)
 
+* `map_int()` now errors instead of silently converting `-2^31` to a missing value (@greglum, #1295).
+
 # purrr 1.3.0
 
 ## Lifecycle changes
